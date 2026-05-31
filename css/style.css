@@ -1,0 +1,2495 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Days One', sans-serif;
+    transition: background 0.3s ease;
+    min-height: 100vh;
+}
+
+body.dark-theme {
+    background: radial-gradient(circle, #D9D9D9, #838383, #313131);
+}
+
+body.light-theme {
+    background: radial-gradient(circle, #FFFFFF, #E8E8E8, #B0B0B0);
+}
+
+/* ======================== хедер ======================== */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: transparent;
+}
+
+.desktop-menu {
+    display: flex;
+}
+
+.mobile-only {
+    display: none;
+}
+
+/* лого */
+.logo-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #595959;
+    padding: 8px 24px;
+    border-radius: 35px;
+}
+
+body.light-theme .logo-header {
+    background-color: #D9D9D9;
+}
+
+.img-logo-header {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo-header p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+}
+
+body.light-theme .logo-header p {
+    color: #333;
+}
+
+/* пк навигация */
+.nav-menu-header {
+    display: flex;
+    gap: 12px;
+    background-color: rgba(89, 89, 89, 0.4);
+    padding: 6px;
+    border-radius: 35px;
+}
+
+body.light-theme .nav-menu-header {
+    background-color: rgba(217, 217, 217, 0.4);
+}
+
+.nav-btn {
+    background-color: #D9D9D9;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 35px;
+    font-family: 'Days One', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    color: #333;
+}
+
+body.light-theme .nav-btn {
+    background-color: #FFFFFF;
+}
+
+.nav-btn.active {
+    background-color: #5b6cf0;
+    color: white;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+}
+
+body.light-theme .nav-btn.active {
+    background-color: #5b6cf0;
+}
+
+/* бургер */
+.burger-menu {
+    background-color: #595959;
+    border-radius: 50%;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+}
+
+body.light-theme .burger-menu {
+    background-color: #D9D9D9;
+}
+
+.burger-btn {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #D9D9D9;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+}
+
+.burger-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* авторизация + тема */
+.right-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.reg-menu-header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background-color: rgba(89, 89, 89, 0.4);
+    padding: 6px;
+    border-radius: 35px;
+}
+
+body.light-theme .reg-menu-header {
+    background-color: rgba(217, 217, 217, 0.4);
+}
+
+.reg-btn,
+.login-btn {
+    background-color: #D9D9D9;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 35px;
+    font-family: 'Days One', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    color: #333;
+}
+
+body.light-theme .reg-btn,
+body.light-theme .login-btn {
+    background-color: #FFFFFF;
+}
+
+.reg-btn:hover,
+.login-btn:hover {
+    transform: translateY(-2px);
+}
+
+.theme-button-header {
+    background-color: #595959;
+    border-radius: 50%;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+}
+
+body.light-theme .theme-button-header {
+    background-color: #D9D9D9;
+}
+
+.theme-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #D9D9D9;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* окно авторизации */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+
+.modal-content {
+    background: #595959;
+    border-radius: 35px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    color: white;
+}
+
+body.light-theme .modal-content {
+    background: #D9D9D9;
+    color: #333;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: inherit;
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+body.dark-theme #authFields input {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+body.light-theme #authFields input {
+    background: rgba(0, 0, 0, 0.05);
+    color: #333;
+}
+
+body.dark-theme #authFields input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+body.light-theme #authFields input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+#authFields input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 20px;
+    border: none;
+    font-family: 'Segoe UI', sans-serif;
+    outline: none;
+}
+
+.auth-submit-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 35px;
+    border: none;
+    background: #5b6cf0;
+    color: white;
+    font-family: 'Days One', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+
+.auth-submit-btn:hover {
+    background: #4a5ae0;
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    color: #5b6cf0;
+    cursor: pointer;
+    margin-top: 10px;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    display: block;
+    text-align: center;
+    width: 100%;
+}
+
+/* мобильное меню */
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.mobile-overlay.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu-content {
+    background-color: #595959;
+    border-radius: 35px;
+    width: 90%;
+    max-width: 350px;
+    padding: 25px;
+    animation: slideIn 0.3s ease;
+}
+
+body.light-theme .mobile-menu-content {
+    background-color: #D9D9D9;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+body.light-theme .mobile-menu-header {
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+.mobile-menu-header h3 {
+    color: white;
+    font-size: 1.5rem;
+}
+
+body.light-theme .mobile-menu-header h3 {
+    color: #333;
+}
+
+.close-burger {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s ease;
+}
+
+body.light-theme .close-burger {
+    color: #333;
+}
+
+.close-burger:hover {
+    transform: scale(1.1);
+}
+
+.mobile-nav-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-nav-btn {
+    background-color: #D9D9D9;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 35px;
+    font-family: 'Days One', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    color: #333;
+    text-align: center;
+}
+
+body.light-theme .mobile-nav-btn {
+    background-color: #FFFFFF;
+}
+
+.mobile-nav-btn.active {
+    background-color: #5b6cf0;
+    color: white;
+}
+
+.mobile-nav-btn:hover {
+    transform: translateX(5px);
+}
+
+main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 30px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* главная */
+.welcome-block {
+    background-color: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 50px 60px;
+    margin-bottom: 60px;
+    text-align: center;
+    backdrop-filter: blur(2px);
+}
+
+body.light-theme .welcome-block {
+    background-color: rgba(217, 217, 217, 0.3);
+}
+
+.welcome-block h1 {
+    font-size: 3rem;
+    margin-bottom: 25px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.light-theme .welcome-block h1 {
+    color: #333;
+    text-shadow: none;
+}
+
+.welcome-block p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body.light-theme .welcome-block p {
+    color: #333;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 380px;
+    background-color: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 50px 30px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.3s ease;
+    backdrop-filter: blur(2px);
+    color: white;
+}
+
+body.light-theme .feature-card {
+    background-color: rgba(217, 217, 217, 0.3);
+    color: #333;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-icon {
+    font-size: 4rem;
+    margin-bottom: 25px;
+}
+
+.feature-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    font-size: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* обучение */
+.learning-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+/* лекции */
+.lectures-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.lecture-item {
+    background-color: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    backdrop-filter: blur(2px);
+    overflow: hidden;
+}
+
+body.light-theme .lecture-item {
+    background-color: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.lecture-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 25px;
+    cursor: pointer;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.lecture-title-wrap {
+    flex: 1;
+}
+
+.lecture-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.lecture-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.lecture-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.lecture-toggle-btn,
+.lecture-done-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.lecture-done-btn.done {
+    color: #4caf50;
+}
+
+.lecture-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    padding: 0 25px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lecture-content.open {
+    max-height: 600px;
+    padding: 20px 25px;
+}
+
+.lecture-content pre {
+    background: #1e1e2e;
+    padding: 12px;
+    border-radius: 12px;
+    overflow-x: auto;
+    color: #e0e0e0;
+}
+
+/* дневник англ */
+.words-counter-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(2px);
+    text-align: center;
+    position: relative;
+}
+
+body.light-theme .words-counter-block {
+    background: rgba(217, 217, 217, 0.3);
+}
+
+.counter-display {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.counter-value {
+    font-weight: bold;
+    font-size: 1.6rem;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #5b6cf0;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.secondary-btn {
+    background: #D9D9D9;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 35px;
+    font-family: 'Days One', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    color: #333;
+}
+
+body.light-theme .secondary-btn {
+    background: #FFFFFF;
+    color: #333;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.secondary-btn:hover {
+    transform: translateY(-2px);
+    background: #c0c0c0;
+}
+
+/* заглушка блокировки */
+.lock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    border-radius: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.lock-content {
+    text-align: center;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.lock-icon {
+    font-size: 3rem;
+}
+
+.lock-content p {
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+/* словрь */
+.dictionary-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 0.8fr 0.5fr;
+    gap: 8px 12px;
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 20px 25px;
+    backdrop-filter: blur(2px);
+    margin-bottom: 20px;
+}
+
+body.light-theme .dictionary-grid {
+    background: rgba(217, 217, 217, 0.3);
+}
+
+.dictionary-col-header {
+    font-family: 'Days One', sans-serif;
+    font-size: 1rem;
+    padding: 8px 0;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.dictionary-word-item {
+    display: contents;
+}
+
+.dictionary-word-item span {
+    padding: 10px 5px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    align-self: center;
+}
+
+.word-learned-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #5b6cf0;
+}
+
+.delete-word-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    color: #ff6b6b;
+}
+
+/* календарь */
+.calendar-section {
+    margin-top: 50px;
+}
+
+.calendar-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 25px 30px;
+    backdrop-filter: blur(2px);
+    text-align: center;
+    position: relative;
+}
+
+body.light-theme .calendar-block {
+    background: rgba(217, 217, 217, 0.3);
+}
+
+.calendar-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.calendar-nav-btn {
+    background: #D9D9D9;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 35px;
+    font-family: 'Days One', sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #333;
+}
+
+.calendar-month-label {
+    font-size: 1.4rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    max-width: 400px;
+    margin: 0 auto 15px;
+}
+
+.calendar-day-name {
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 5px;
+}
+
+.calendar-day {
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    background: transparent;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.calendar-day:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.calendar-day.studied {
+    background: #5b6cf0;
+    color: white;
+    font-weight: bold;
+}
+
+.calendar-day.empty {
+    cursor: default;
+}
+
+.calendar-stats {
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+/* Общие цвета для тем */
+body.dark-theme,
+body.dark-theme .lecture-title,
+body.dark-theme .lecture-subtitle,
+body.dark-theme .section-title,
+body.dark-theme .counter-value,
+body.dark-theme .calendar-day,
+body.dark-theme .calendar-stats,
+body.dark-theme .dictionary-col-header,
+body.dark-theme .dictionary-word-item span,
+body.dark-theme .lecture-content,
+body.dark-theme .welcome-block p,
+body.dark-theme .welcome-block h1,
+body.dark-theme .feature-card h2,
+body.dark-theme .feature-card p {
+    color: #ffffff;
+}
+
+body.light-theme,
+body.light-theme .lecture-title,
+body.light-theme .lecture-subtitle,
+body.light-theme .section-title,
+body.light-theme .counter-value,
+body.light-theme .calendar-day,
+body.light-theme .calendar-stats,
+body.light-theme .dictionary-col-header,
+body.light-theme .dictionary-word-item span,
+body.light-theme .lecture-content,
+body.light-theme .welcome-block p,
+body.light-theme .welcome-block h1,
+body.light-theme .feature-card h2,
+body.light-theme .feature-card p {
+    color: #222222;
+}
+
+body.light-theme .lecture-item,
+body.light-theme .welcome-block,
+body.light-theme .feature-card,
+body.light-theme .words-counter-block,
+body.light-theme .calendar-block,
+body.light-theme .dictionary-grid {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* канбан доска */
+.kanban-section {
+    margin-top: 50px;
+    position: relative;
+}
+
+.kanban-toolbar {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.kanban-wrap {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    align-items: flex-start;
+}
+
+.kanban-col {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 16px;
+    min-width: 260px;
+    max-width: 320px;
+    flex-shrink: 0;
+    backdrop-filter: blur(2px);
+}
+
+body.light-theme .kanban-col {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.kanban-col-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.kanban-col-header .col-name {
+    flex: 1;
+}
+
+.kanban-col-header .remove-col-btn {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px;
+    transition: transform 0.1s;
+}
+
+.kanban-col-header .remove-col-btn:hover {
+    transform: scale(1.2);
+}
+
+.kanban-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: grab;
+    transition: background 0.2s, opacity 0.2s;
+    position: relative;
+    border-left: 5px solid transparent;
+}
+
+body.light-theme .kanban-card {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.kanban-card.priority-high {
+    border-left-color: #e05555;
+}
+
+.kanban-card.priority-medium {
+    border-left-color: #f0a050;
+}
+
+.kanban-card.priority-low {
+    border-left-color: #3cb371;
+}
+
+.kanban-card.status-done {
+    opacity: 0.7;
+    border-left-color: #3cb371;
+    text-decoration: line-through;
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
+.kanban-card .card-title {
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kanban-card .card-assignee {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 6px;
+}
+
+body.light-theme .kanban-card .card-assignee {
+    color: #555;
+}
+
+.kanban-card .card-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.kanban-card .card-actions button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: white;
+    transition: background 0.2s;
+}
+
+body.light-theme .kanban-card .card-actions button {
+    background: rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.kanban-card .card-actions button:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.add-card-btn {
+    width: 100%;
+    padding: 10px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: 'Days One', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+body.light-theme .add-card-btn {
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #555;
+}
+
+.add-card-btn:hover {
+    border-color: #5b6cf0;
+    color: #5b6cf0;
+}
+
+.kanban-drag-over {
+    background: rgba(91, 108, 240, 0.2) !important;
+}
+
+/* готовность к эхкамену */
+.exam-section {
+    margin-top: 50px;
+    position: relative;
+}
+
+.exam-progress {
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.exam-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.exam-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 20px;
+    padding: 10px 20px;
+    backdrop-filter: blur(2px);
+}
+
+body.light-theme .exam-item {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.exam-item input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #5b6cf0;
+}
+
+.exam-item span {
+    flex: 1;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1rem;
+}
+
+body.dark-theme .exam-item span {
+    color: #fff;
+}
+
+body.light-theme .exam-item span {
+    color: #222;
+}
+
+.exam-item button {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px;
+    transition: transform 0.1s;
+}
+
+.exam-item button:hover {
+    transform: scale(1.2);
+}
+
+/* таймер */
+.pomodoro-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.pomodoro-settings-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 30px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(2px);
+    text-align: center;
+}
+
+body.light-theme .pomodoro-settings-block {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* таймер настройки */
+.pomodoro-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.pomodoro-tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 16px 14px;
+}
+
+body.light-theme .pomodoro-tab {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.tab-arrow {
+    background: #D9D9D9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tab-arrow:hover {
+    transform: scale(1.1);
+}
+
+.tab-content-wrap {
+    text-align: center;
+    flex: 1;
+}
+
+.tab-label {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.7;
+    font-family: 'Segoe UI', sans-serif;
+    margin-bottom: 2px;
+}
+
+body.dark-theme .tab-label {
+    color: #fff;
+}
+
+body.light-theme .tab-label {
+    color: #333;
+}
+
+.tab-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Days One', sans-serif;
+}
+
+body.dark-theme .tab-value {
+    color: #fff;
+}
+
+body.light-theme .tab-value {
+    color: #333;
+}
+
+.tab-unit {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* сам таймер */
+.timer-display {
+    font-size: 6rem;
+    font-weight: bold;
+    font-family: 'Consolas', 'Courier New', monospace;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+body.dark-theme .timer-display {
+    color: #fff;
+}
+
+body.light-theme .timer-display {
+    color: #333;
+}
+
+.timer-status {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body.dark-theme .timer-status {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+body.light-theme .timer-status {
+    color: #555;
+}
+
+/* управление таймером */
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.timer-btn {
+    border: none;
+    padding: 14px 32px;
+    border-radius: 35px;
+    font-family: 'Days One', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    color: #fff;
+}
+
+.timer-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.timer-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.start-btn {
+    background: #3cb371;
+}
+
+.start-btn:hover:not(:disabled) {
+    background: #2ea05f;
+}
+
+.stop-btn {
+    background: #e05555;
+}
+
+.stop-btn:hover:not(:disabled) {
+    background: #c94444;
+}
+
+.pause-btn {
+    background: #f0a050;
+}
+
+.pause-btn:hover:not(:disabled) {
+    background: #d98f3f;
+}
+
+/* описание таймер */
+.pomodoro-info-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 35px;
+    backdrop-filter: blur(2px);
+    text-align: center;
+}
+
+body.light-theme .pomodoro-info-block {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.pomodoro-info-block p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+body.dark-theme .pomodoro-info-block p {
+    color: #fff;
+}
+
+body.light-theme .pomodoro-info-block p {
+    color: #333;
+}
+
+/* статистика */
+.statistics-container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.stats-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 30px;
+    backdrop-filter: blur(2px);
+    margin-bottom: 25px;
+}
+
+body.light-theme .stats-block {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.stats-row {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.stats-half {
+    flex: 1;
+    min-width: 0;
+}
+
+/* гитхаб стиль */
+.activity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.activity-legend {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+}
+
+.legend-cell {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+}
+
+.level-0 {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.level-1 {
+    background: #1b5e20;
+}
+
+.level-2 {
+    background: #2e7d32;
+}
+
+.level-3 {
+    background: #43a047;
+}
+
+.level-4 {
+    background: #66bb6a;
+}
+
+body.light-theme .level-0 {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .level-1 {
+    background: #c8e6c9;
+}
+
+body.light-theme .level-2 {
+    background: #81c784;
+}
+
+body.light-theme .level-3 {
+    background: #4caf50;
+}
+
+body.light-theme .level-4 {
+    background: #2e7d32;
+}
+
+.activity-grid {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+.activity-row-labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 6px;
+    font-size: 0.75rem;
+    padding-right: 8px;
+    height: 112px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body.dark-theme .activity-row-labels {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.light-theme .activity-row-labels {
+    color: #666;
+}
+
+.activity-cells {
+    display: grid;
+    grid-template-columns: repeat(53, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-cell {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.activity-cell:hover {
+    transform: scale(1.3);
+    z-index: 5;
+}
+
+.activity-months {
+    display: flex;
+    font-size: 0.7rem;
+    margin-top: 8px;
+    margin-left: 35px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body.dark-theme .activity-months {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.light-theme .activity-months {
+    color: #666;
+}
+
+/* Сообщение о недоступности (по умолчанию скрыто) */
+.activity-mobile-message {
+    display: none;
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 30px;
+    text-align: center;
+    backdrop-filter: blur(2px);
+    margin-bottom: 25px;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body.light-theme .activity-mobile-message {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    color: #333;
+}
+
+/* На мобильных устройствах скрываем блок активности и показываем сообщение */
+@media (max-width: 768px) {
+    .stats-activity-block {
+        display: none;
+    }
+    .activity-mobile-message {
+        display: block;
+    }
+}
+
+/* график  */
+.chart-controls {
+    margin-bottom: 15px;
+}
+
+.chart-container {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+}
+
+.chart-legend {
+    text-align: center;
+    font-size: 0.85rem;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* прогресс бар статистика */
+.progress-bars-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.progress-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.progress-percent {
+    font-weight: bold;
+    font-family: 'Days One', sans-serif;
+}
+
+.progress-bar-fill.success {
+    background: #3cb371;
+}
+
+.progress-bar-fill.exam {
+    background: #f0a050;
+}
+
+.progress-bar-fill.active-days {
+    background: #48dbfb;
+}
+
+/* калькулятор дедлайна */
+.deadline-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 35px 40px;
+    backdrop-filter: blur(2px);
+    margin: 20px auto 0;
+    max-width: 1000px;
+}
+
+body.light-theme .deadline-block {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.deadline-description {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #fff;
+}
+
+body.light-theme .deadline-description {
+    color: #333;
+}
+
+.deadline-calc-row {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* параметры дедлайна */
+.deadline-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+}
+
+.deadline-tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 14px 14px;
+    transition: background 0.2s;
+}
+
+body.light-theme .deadline-tab {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.deadline-tab-content {
+    text-align: center;
+    flex: 1;
+}
+
+.deadline-label {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.7;
+    font-family: 'Segoe UI', sans-serif;
+    margin-bottom: 2px;
+    color: #fff;
+}
+
+body.light-theme .deadline-label {
+    color: #333;
+}
+
+.deadline-value {
+    font-size: 1.6rem;
+    font-weight: bold;
+    font-family: 'Days One', sans-serif;
+    color: #fff;
+}
+
+body.light-theme .deadline-value {
+    color: #333;
+}
+
+.deadline-tab .tab-arrow {
+    background: #D9D9D9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.deadline-tab .tab-arrow:hover {
+    transform: scale(1.1);
+}
+
+/* правая колонка */
+.deadline-result-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    flex: 0 0 auto;
+    min-width: 200px;
+    padding-top: 10px;
+}
+
+.calc-btn {
+    border: none;
+    padding: 14px 36px;
+    border-radius: 35px;
+    font-family: 'Days One', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    background: #5b6cf0;
+    color: white;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+}
+
+.calc-btn:hover {
+    background: #4a5ae0;
+    transform: translateY(-2px);
+}
+
+.deadline-result {
+    font-family: 'Days One', sans-serif;
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 15px 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    width: 100%;
+}
+
+.deadline-result.success {
+    color: #3cb371;
+}
+
+.deadline-result.fail {
+    color: #e05555;
+}
+
+/* тима дуралеев */
+.team-row {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.team-card {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 30px 25px;
+    backdrop-filter: blur(2px);
+    text-align: center;
+    flex: 1;
+    min-width: 240px;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+body.light-theme .team-card {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.team-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 24px;
+    object-fit: cover;
+    background: #ccc;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.team-name {
+    font-family: 'Days One', sans-serif;
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+body.light-theme .team-name {
+    color: #333;
+}
+
+.team-role {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: -10px;
+}
+
+body.light-theme .team-role {
+    color: #555;
+}
+
+.team-skills {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-family: 'Segoe UI', sans-serif;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+body.light-theme .skill-label {
+    color: #333;
+}
+
+.skill-bar.design .progress-bar-fill {
+    background: #f0a050;
+}
+
+.skill-bar.programming .progress-bar-fill {
+    background: #5b6cf0;
+}
+
+.skill-bar.web .progress-bar-fill {
+    background: #3cb371;
+}
+
+/* фриланс */
+.freelance-container {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.freelance-left {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.freelance-right {
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+}
+
+/* чек-глист */
+.freelance-checklist-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 25px;
+    backdrop-filter: blur(2px);
+    position: relative;
+}
+
+body.light-theme .freelance-checklist-block {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.checklist-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.freelance-order-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 10px 15px;
+}
+
+body.light-theme .freelance-order-item {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.freelance-order-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #5b6cf0;
+}
+
+.freelance-order-item .order-text {
+    flex: 1;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    color: #fff;
+    transition: text-decoration 0.2s, opacity 0.2s;
+}
+
+body.light-theme .freelance-order-item .order-text {
+    color: #333;
+}
+
+.freelance-order-item .order-text.done {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.freelance-order-item .delete-order-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #ff6b6b;
+    padding: 4px;
+    transition: transform 0.1s;
+}
+
+.freelance-order-item .delete-order-btn:hover {
+    transform: scale(1.2);
+}
+
+.checklist-counter {
+    text-align: right;
+    font-size: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    margin-top: 5px;
+}
+
+body.light-theme .checklist-counter {
+    color: #333;
+}
+
+/* галерея цветов */
+.color-gallery-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 25px;
+    backdrop-filter: blur(2px);
+}
+
+body.light-theme .color-gallery-block {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.color-swatch {
+    aspect-ratio: 1 / 1;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Consolas', monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: transform 0.2s, border 0.2s;
+    border: 2px solid transparent;
+    user-select: none;
+}
+
+.color-swatch:hover {
+    transform: scale(1.05);
+    border-color: #fff;
+}
+
+/* референсы */
+.references-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 25px;
+    backdrop-filter: blur(2px);
+    height: fit-content;
+}
+
+body.light-theme .references-block {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.references-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.reference-item {
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.light-theme .reference-item {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.reference-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* пароли */
+.password-manager-block {
+    background: rgba(89, 89, 89, 0.3);
+    border-radius: 35px;
+    padding: 30px;
+    backdrop-filter: blur(2px);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+body.light-theme .password-manager-block {
+    background: rgba(217, 217, 217, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.password-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.password-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+body.light-theme .password-table {
+    color: #333;
+}
+
+.password-table th {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    font-family: 'Days One', sans-serif;
+    font-size: 0.9rem;
+}
+
+.password-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.password-table input[type="text"],
+.password-table input[type="password"] {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: inherit;
+    font-family: 'Segoe UI', sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+body.light-theme .password-table input[type="text"],
+body.light-theme .password-table input[type="password"] {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+.password-table input:focus {
+    border-color: #5b6cf0;
+}
+
+.password-table .toggle-pwd-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 4px;
+    color: inherit;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.password-table .toggle-pwd-btn:hover {
+    opacity: 1;
+}
+
+.password-table .delete-row-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #ff6b6b;
+    padding: 4px 8px;
+    transition: transform 0.1s;
+}
+
+.password-table .delete-row-btn:hover {
+    transform: scale(1.2);
+}
+
+.password-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* модальное окошко пароли */
+.pwd-gen-settings {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.setting-row label {
+    font-size: 0.95rem;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.light-theme .setting-row label {
+    color: #333;
+}
+
+.setting-input {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: white;
+    width: 80px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+body.light-theme .setting-input {
+    background: rgba(0, 0, 0, 0.08);
+    color: #333;
+}
+
+.generated-pwd-display {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.pwd-result-input {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    color: white;
+    font-family: 'Consolas', monospace;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+}
+
+body.light-theme .pwd-result-input {
+    background: rgba(0, 0, 0, 0.08);
+    color: #333;
+}
+
+.copy-btn {
+    white-space: nowrap;
+}
+
+.pwd-tips {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+body.light-theme .pwd-tips {
+    color: #555;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.pwd-tips ul {
+    margin: 8px 0 0 20px;
+}
+
+.pwd-tips li {
+    margin-bottom: 4px;
+}
+
+/* МЕДИА ЗАПРОСЫ */
+
+/* Header */
+@media (max-width: 768px) {
+    header {
+        padding: 15px;
+    }
+    .desktop-menu {
+        display: none;
+    }
+    .mobile-only {
+        display: flex;
+    }
+    .reg-menu-header {
+        gap: 5px;
+    }
+    .reg-btn,
+    .login-btn {
+        padding: 6px 14px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .reg-btn,
+    .login-btn {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+    .burger-menu,
+    .theme-button-header {
+        width: 40px;
+        height: 40px;
+    }
+    .burger-btn,
+    .theme-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 1.2rem;
+    }
+    .logo-header {
+        padding: 5px 16px;
+    }
+    .logo-header p {
+        font-size: 1rem;
+    }
+}
+
+/* Главная страница */
+@media (max-width: 768px) {
+    main {
+        padding: 20px 15px;
+    }
+    .welcome-block {
+        padding: 30px 20px;
+    }
+    .welcome-block h1 {
+        font-size: 2rem;
+    }
+    .features-grid {
+        gap: 20px;
+    }
+    .feature-card {
+        min-width: 250px;
+        padding: 35px 20px;
+    }
+}
+
+/* Обучение */
+@media (max-width: 768px) {
+    .dictionary-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 15px;
+    }
+    .dictionary-col-header:nth-child(3),
+    .dictionary-col-header:nth-child(4) {
+        display: none;
+    }
+    .calendar-grid {
+        max-width: 100%;
+    }
+}
+
+/* Pomodoro */
+@media (max-width: 768px) {
+    .pomodoro-tabs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .timer-display {
+        font-size: 3.5rem;
+    }
+    .timer-btn {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .pomodoro-tabs {
+        grid-template-columns: 1fr;
+    }
+    .timer-display {
+        font-size: 2.5rem;
+    }
+}
+
+/*  Статистика */
+@media (max-width: 768px) {
+    .statistics-container {
+        padding: 0 5px;
+    }
+}
+
+@media (max-width: 900px) {
+    .stats-row {
+        flex-direction: column;
+    }
+    .stats-half {
+        width: 100%;
+    }
+    .activity-cells {
+        grid-template-columns: repeat(53, 1fr);
+    }
+    .activity-cell {
+        width: 12px;
+        height: 12px;
+    }
+    .activity-grid {
+        gap: 4px;
+    }
+    .activity-row-labels {
+        height: 90px;
+        gap: 4px;
+        font-size: 0.65rem;
+    }
+    .activity-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .chart-container {
+        padding: 10px;
+    }
+    .chart-container canvas {
+        max-width: 100%;
+        height: auto !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-block {
+        padding: 20px 15px;
+        border-radius: 25px;
+    }
+    .section-title {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+    }
+    .activity-cell {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+    }
+    .activity-cells {
+        gap: 2px;
+    }
+    .activity-grid {
+        gap: 3px;
+    }
+    .activity-row-labels {
+        font-size: 0.6rem;
+        height: 65px;
+        gap: 3px;
+        padding-right: 4px;
+    }
+    .activity-months {
+        font-size: 0.6rem;
+        margin-left: 30px;
+    }
+    .activity-legend {
+        gap: 2px;
+    }
+    .legend-cell {
+        width: 10px;
+        height: 10px;
+    }
+    .progress-label {
+        font-size: 0.8rem;
+    }
+    .progress-percent {
+        font-size: 0.8rem;
+    }
+    .chart-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .chart-controls .secondary-btn {
+        width: 100%;
+        font-size: 0.8rem;
+        padding: 10px 16px;
+    }
+    .secondary-btn {
+        font-size: 0.85rem;
+        padding: 8px 16px;
+    }
+}
+
+/* Калькулятор дедлайна */
+@media (max-width: 768px) {
+    .deadline-calc-row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .deadline-tabs {
+        max-width: 100%;
+        width: 100%;
+    }
+    .deadline-result-col {
+        width: 100%;
+        padding-top: 0;
+    }
+    .deadline-block {
+        padding: 25px 20px;
+    }
+}
+
+/* Фриланс */
+@media (max-width: 800px) {
+    .freelance-container {
+        flex-direction: column;
+    }
+    .color-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .color-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* принудительный фикс */
+@media (min-width: 769px) {
+    .burger-menu.mobile-only {
+        display: none !important;
+    }
+}
